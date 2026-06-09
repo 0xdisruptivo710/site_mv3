@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo MV3 | Engenharia Clínica e Suprimentos Hospitalares</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!--
+    aesthetic_dna: Clinical Precision / Corporate Technical / B2B Premium
+    ui_paradigm: Asymmetric Grid / Layered Depth / Data-Driven Sections
+    palette_choice: Deep Navy (#131E3C) anchor, Vibrant Clinical Blue (#0A66C2) accent, WhatsApp Green (#25D366) CTA, Generous Whitespace.
+    -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        mv3: {
+                            navy: '#131E3C',
+                            blue: '#0A66C2',
+                            light: '#F8FAFC',
+                            whatsapp: '#25D366',
+                            whover: '#1da851'
+                        }
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 40px -15px rgba(19, 30, 60, 0.08)',
+                        'float': '0 30px 60px -20px rgba(19, 30, 60, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --curve: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --navy-rgb: 19, 30, 60;
+        }
+
+        body {
+            background-color: #FAFAFA;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Blueprint Grid */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        }
+
+        .bg-grid-dark {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Fluid typography overrides */
+        .text-fluid-h1 { font-size: clamp(2.5rem, 5vw + 1rem, 5rem); line-height: 1.05; letter-spacing: -0.03em; }
+        .text-fluid-h2 { font-size: clamp(2rem, 3vw + 1rem, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+
+        /* Animation Classes */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s var(--curve);
+        }
+
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+        .stagger-3 { transition-delay: 300ms; }
+
+        /* Infinite Ticker */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background-color: #131E3C;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ticker {
+            display: flex;
+            width: 200%;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Glassmorphism Refraction */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 20px 40px -15px rgba(0,0,0,0.05);
+        }
+
+        /* Hover Physics */
+        .hover-lift {
+            transition: transform 0.4s var(--curve), box-shadow 0.4s var(--curve), border-color 0.4s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: var(--tw-shadow-float);
+        }
+
+        /* Pulse for WA CTA */
+        @keyframes subtle-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .btn-whatsapp {
+            animation: subtle-pulse 3s infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased overflow-x-hidden selection:bg-mv3-blue selection:text-white">
+
+    <!-- Navbar Structure -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-300" id="main-nav">
+        <div class="glass-panel border-b border-white/20">
+            <div class="max-w-[1400px] mx-auto px-6 h-24 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-mv3-navy rounded-lg flex items-center justify-center shadow-lg">
+                        <span class="text-white font-bold text-xl tracking-tight">MV3</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-mv3-navy leading-tight tracking-tight">Grupo MV3</span>
+                        <span class="text-[10px] uppercase font-semibold text-mv3-blue tracking-widest">Healthcare Grade</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#solucoes" class="text-sm font-medium text-slate-600 hover:text-mv3-blue transition-colors">Nossas Frentes</a>
+                    <a href="#engenharia" class="text-sm font-medium text-slate-600 hover:text-mv3-blue transition-colors">Engenharia Clínica</a>
+                    <a href="#credibilidade" class="text-sm font-medium text-slate-600 hover:text-mv3-blue transition-colors">Sobre Nós</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <a href="https://wa.me/5511999999999" target="_blank" class="btn-whatsapp bg-mv3-whatsapp hover:bg-mv3-whover text-white px-6 py-3 rounded-full font-semibold text-sm flex items-center gap-2 transition-all transform hover:scale-[1.02] shadow-lg shadow-mv3-whatsapp/30">
+                        <i class="ph ph-whatsapp-logo text-xl"></i>
+                        <span class="hidden sm:inline">Falar no WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Macro Architecture: HERO SECTION -->
+    <section class="relative min-h-[100dvh] w-full flex items-center pt-24 pb-12 overflow-hidden bg-grid isolate">
+        <!-- Abstract shape decoration -->
+        <div class="absolute top-0 right-0 w-[50vw] h-[100dvh] bg-mv3-light -z-10 clip-diagonal"></div>
+        <div class="absolute top-[20%] right-[10%] w-96 h-96 bg-mv3-blue/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-[1400px] mx-auto px-6 w-full grid lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Left Content: High Tension Typography -->
+            <div class="lg:col-span-7 flex flex-col justify-center reveal-up">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mv3-navy/5 border border-mv3-navy/10 w-fit mb-8">
+                    <span class="w-2 h-2 rounded-full bg-mv3-blue animate-pulse"></span>
+                    <span class="text-xs font-semibold tracking-wider text-mv3-navy uppercase">Padrão Ouro Hospitalar</span>
+                </div>
+
+                <h1 class="text-fluid-h1 font-bold text-mv3-navy mb-6">
+                    A continuidade da vida <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-mv3-blue to-cyan-500">não permite falhas.</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-slate-600 font-medium max-w-2xl leading-relaxed mb-10 pl-4 border-l-4 border-mv3-blue">
+                    Fornecemos insumos de alta performance, logística dedicada e engenharia clínica certificada (RBC) para instituições de saúde que exigem excelência ininterrupta.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="https://wa.me/5511999999999" class="bg-mv3-whatsapp hover:bg-mv3-whover text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3 transition-all hover:-translate-y-1 shadow-xl shadow-mv3-whatsapp/20">
+                        <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                        Solicitar Cotação / Visita Técnica
+                    </a>
+                    <a href="#solucoes" class="px-8 py-4 rounded-xl font-semibold text-mv3-navy border-2 border-slate-200 hover:border-mv3-blue/30 hover:bg-mv3-blue/5 transition-all flex items-center gap-2">
+                        Conhecer Capacidade
+                        <i class="ph ph-arrow-down-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Content: Asymmetric Image/Stats Block -->
+            <div class="lg:col-span-5 relative reveal-up stagger-2 hidden md:block">
+                <div class="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/50">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Equipamentos tecnológicos em ambiente hospitalar" class="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mv3-navy/80 via-transparent to-transparent"></div>
+
+                    <!-- Floating Data Card -->
+                    <div class="absolute bottom-6 left-6 right-6 glass-panel rounded-2xl p-5 border border-white/20">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center">
+                                <i class="ph-fill ph-check-circle text-2xl text-mv3-blue"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">Conformidade ABNT NBR</p>
+                                <p class="text-xs font-medium text-slate-500">16328 e 17665 garantidas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary decorative floating card -->
+                <div class="absolute -top-10 -right-8 glass-panel rounded-2xl p-6 border border-white/40 shadow-xl w-48 hover:-translate-y-2 transition-transform duration-500">
+                    <p class="text-5xl font-black text-mv3-navy mb-1 counter" data-target="16">0</p>
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Anos de Experiência e Credibilidade</p>
+                    <div class="w-8 h-1 bg-mv3-blue mt-3 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ticker Section (Meso-Architecture for scale) -->
+    <div class="ticker-wrap py-4">
+        <div class="ticker flex items-center gap-12 text-white/70 font-semibold text-sm tracking-widest uppercase items-center">
+            <!-- Loop content -->
+            <div class="flex items-center gap-3"><i class="ph ph-truck text-mv3-blue text-lg"></i> Frota Própria (10 Veículos)</div>
+            <div class="w-2 h-2 rounded-full bg-white/20"></div>
+            <div class="flex items-center gap-3"><i class="ph ph-certificate text-mv3-blue text-lg"></i> Calibração Rastreada RBC</div>
+            <div class="w-2 h-2 rounded-full bg-white/20"></div>
+            <div class="flex items-center gap-3"><i class="ph ph-shield-check text-mv3-blue text-lg"></i> Insumos Homologados</div>
+            <div class="w-2 h-2 rounded-full bg-white/20"></div>
+            <div class="flex items-center gap-3"><i class="ph ph-first-aid text-mv3-blue text-lg"></i> Prevenção e Manutenção Corretiva</div>
+            <div class="w-2 h-2 rounded-full bg-white/20"></div>
+            <!-- Duplicate for infinite loop -->
+            <div class="flex items-center gap-3"><i class="ph ph-truck text-mv3-blue text-lg"></i> Frota Própria (10 Veículos)</div>
+            <div class="w-2 h-2 rounded-full bg-white/20"></div>
+            <div class="flex items-center gap-3"><i class="ph ph-certificate text-mv3-blue text-lg"></i> Calibração Rastreada RBC</div>
+            <div class="w-2 h-2 rounded-full bg-white/20"></div>
+            <div class="flex items-center gap-3"><i class="ph ph-shield-check text-mv3-blue text-lg"></i> Insumos Homologados</div>
+            <div class="w-2 h-2 rounded-full bg-white/20"></div>
+            <div class="flex items-center gap-3"><i class="ph ph-first-aid text-mv3-blue text-lg"></i> Prevenção e Manutenção Corretiva</div>
+        </div>
+    </div>
+
+    <!-- Asymmetric Bento Grid: The 3 Pillars -->
+    <section id="solucoes" class="py-24 relative bg-white">
+        <div class="max-w-[1400px] mx-auto px-6">
+
+            <div class="mb-16 max-w-3xl reveal-up">
+                <h2 class="text-fluid-h2 font-bold tracking-tight text-mv3-navy mb-4">A Tríade da <br>Confiabilidade Hospitalar.</h2>
+                <p class="text-lg text-slate-500">Integramos fornecimento, logística militarizada e engenharia rigorosa para blindar sua operação contra imprevistos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 auto-rows-[minmax(180px,auto)]">
+
+                <!-- Pillar 1: Comércio (Standard Card) -->
+                <div class="lg:col-span-5 lg:row-span-1 bg-slate-50 rounded-[2rem] p-10 border border-slate-200 hover-lift reveal-up stagger-1 group">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 border border-slate-100 group-hover:border-mv3-blue/30 transition-colors">
+                        <i class="ph-duotone ph-package text-3xl text-mv3-blue"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-mv3-navy mb-3">Comércio Especializado</h3>
+                    <p class="text-slate-600 font-medium">Fornecimento contínuo de produtos de limpeza e higiene profissional. Insumos homologados para áreas críticas e semi-críticas.</p>
+                    <div class="mt-6 pt-6 border-t border-slate-200/50 flex items-center text-sm font-bold text-mv3-blue">
+                        Pronta entrega e portfólio completo <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: Distribuição (Highlight Stats) -->
+                <div class="lg:col-span-7 lg:row-span-1 bg-white rounded-[2rem] p-10 border border-slate-200 hover-lift reveal-up stagger-2 relative overflow-hidden group shadow-sm">
+                    <!-- Subtle background pattern -->
+                    <div class="absolute top-0 right-0 p-8 opacity-5">
+                        <i class="ph-fill ph-truck text-9xl"></i>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col md:flex-row gap-8 items-start">
+                        <div class="flex-1">
+                            <div class="w-14 h-14 bg-slate-100 rounded-xl flex items-center justify-center mb-6 text-slate-600">
+                                <i class="ph-duotone ph-map-pin-line text-3xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-mv3-navy mb-3">Logística Própria</h3>
+                            <p class="text-slate-600 font-medium mb-6">Distribuição oficial sem dependência de terceiros. Seu insumo na hora exata.</p>
+                        </div>
+
+                        <!-- Data Density Visual -->
+                        <div class="flex-shrink-0 bg-mv3-navy/5 rounded-2xl p-6 border border-mv3-navy/10 w-full md:w-auto">
+                            <p class="text-xs uppercase font-bold text-slate-500 mb-4 tracking-wider">Capacidade Operacional</p>
+                            <div class="flex items-end gap-4">
+                                <div>
+                                    <span class="block text-4xl font-black text-mv3-navy mb-1 counter" data-target="10">0</span>
+                                    <span class="text-xs font-bold text-slate-500">Veículos</span>
+                                </div>
+                                <div class="h-10 w-px bg-slate-300"></div>
+                                <div class="pb-1">
+                                    <p class="text-sm font-bold text-mv3-navy"><i class="ph-fill ph-truck align-middle mr-1 text-mv3-blue"></i> 4 Caminhões</p>
+                                    <p class="text-sm font-bold text-mv3-navy"><i class="ph-fill ph-car align-middle mr-1 text-mv3-blue"></i> 6 Veículos Leves</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: Engenharia Clínica (Hero Span Card - Dark Theme) -->
+                <div class="lg:col-span-12 lg:row-span-2 bg-mv3-navy text-white rounded-[2rem] p-10 md:p-16 border border-mv3-navy hover-lift reveal-up stagger-3 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-grid-dark opacity-20"></div>
+                    <!-- Glow effect -->
+                    <div class="absolute top-0 right-1/4 w-96 h-96 bg-mv3-blue/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+                    <div class="grid md:grid-cols-2 gap-12 relative z-10 items-center">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 w-fit mb-6">
+                                <span class="w-2 h-2 rounded-full bg-mv3-whatsapp shadow-[0_0_10px_rgba(37,211,102,0.8)]"></span>
+                                <span class="text-xs font-bold tracking-wider text-white uppercase">Diferencial Técnico Supremo</span>
+                            </div>
+                            <h3 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Manutenção Técnica e <br>Engenharia Clínica.</h3>
+                            <p class="text-lg text-slate-300 font-light mb-8 max-w-lg">Não somos apenas fornecedores. Somos o núcleo técnico responsável por assegurar que seus equipamentos de suporte à vida operem dentro das mais rígidas margens de segurança.</p>
+
+                            <a href="#engenharia" class="inline-flex items-center gap-2 text-white font-bold border-b-2 border-mv3-blue pb-1 hover:text-mv3-blue transition-colors group">
+                                Ver detalhamento técnico de calibração
+                                <i class="ph-bold ph-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                            </a>
+                        </div>
+
+                        <!-- Technical Features List -->
+                        <div class="space-y-4">
+                            <div class="bg-white/5 border border-white/10 p-5 rounded-2xl flex items-start gap-4">
+                                <div class="mt-1"><i class="ph-fill ph-thermometer text-mv3-blue text-2xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-white text-lg">Qualificação Térmica</h4>
+                                    <p class="text-sm text-slate-400">Autoclaves, Estufas e Lavadoras Ultrassônicas sob controle preciso.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-5 rounded-2xl flex items-start gap-4">
+                                <div class="mt-1"><i class="ph-fill ph-lightning text-mv3-whatsapp text-2xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-white text-lg">Segurança Elétrica</h4>
+                                    <p class="text-sm text-slate-400">Ensaios rigorosos para prevenir curtos e falhas em equipamentos críticos.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-5 rounded-2xl flex items-start gap-4">
+                                <div class="mt-1"><i class="ph-fill ph-crosshair text-mv3-blue text-2xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-white text-lg">Calibração Rastreada (RBC)</h4>
+                                    <p class="text-sm text-slate-400">Metrologia de precisão para garantir leituras vitais exatas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Dive Technical Section (Dark Mode & Rigid Structure) -->
+    <section id="engenharia" class="py-24 bg-slate-900 border-t border-slate-800 text-white overflow-hidden relative">
+        <!-- Technical blueprint aesthetic lines -->
+        <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-800 hidden lg:block"></div>
+        <div class="absolute top-1/4 left-0 right-0 h-px bg-slate-800 hidden lg:block"></div>
+
+        <div class="max-w-[1400px] mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
+
+                <!-- Left: Norms and Authority -->
+                <div class="reveal-up">
+                    <h2 class="text-fluid-h2 font-bold mb-6">Conformidade que <span class="text-mv3-blue">salva vidas.</span></h2>
+                    <p class="text-xl text-slate-400 mb-10 max-w-md">No ambiente odonto-médico-hospitalar, a manutenção não é conveniência, é norma técnica. A MV3 garante sua auditoria.</p>
+
+                    <div class="space-y-6">
+                        <!-- Norm Component -->
+                        <div class="border-l-2 border-mv3-blue pl-6 py-2">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-mv3-blue/20 text-mv3-blue text-xs font-bold px-2 py-1 rounded">NORMA</span>
+                                <h4 class="font-bold text-xl tracking-wide">ABNT NBR 16328</h4>
+                            </div>
+                            <p class="text-slate-400 text-sm">Diretrizes estritas para esterilização de produtos para saúde - Requisitos para validação e controle de rotina. Garantimos a adequação térmica de suas autoclaves.</p>
+                        </div>
+
+                        <!-- Norm Component -->
+                        <div class="border-l-2 border-mv3-whatsapp pl-6 py-2">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-mv3-whatsapp/20 text-mv3-whatsapp text-xs font-bold px-2 py-1 rounded">NORMA</span>
+                                <h4 class="font-bold text-xl tracking-wide">ABNT NBR 17665</h4>
+                            </div>
+                            <p class="text-slate-400 text-sm">Esterilização de produtos para a saúde - Requisitos para o desenvolvimento, validação e controle de rotina dos processos de esterilização pelo calor úmido.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <a href="https://wa.me/5511999999999" class="bg-white text-mv3-navy hover:bg-slate-200 px-8 py-4 rounded-xl font-bold inline-flex items-center gap-3 transition-colors">
+                            <i class="ph-bold ph-calendar-check text-xl"></i>
+                            Agendar Avaliação Preventiva
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Equipment Types (Dense Data) -->
+                <div class="bg-slate-800/50 rounded-3xl p-8 lg:p-12 border border-slate-700 reveal-up stagger-1 backdrop-blur-sm">
+                    <h3 class="text-xs uppercase text-slate-400 font-bold tracking-[0.2em] mb-8 border-b border-slate-700 pb-4">Escopo Principal de Manutenção</h3>
+
+                    <ul class="space-y-6">
+                        <li class="group cursor-default">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-2xl font-bold group-hover:text-mv3-blue transition-colors flex items-center gap-3">
+                                    <i class="ph-duotone ph-waves text-slate-500 group-hover:text-mv3-blue transition-colors"></i> Autoclaves
+                                </span>
+                                <span class="text-slate-500 text-sm">Classe A, B & N</span>
+                            </div>
+                            <div class="w-full bg-slate-700 h-[2px] rounded-full overflow-hidden">
+                                <div class="bg-mv3-blue h-full w-[90%]"></div>
+                            </div>
+                        </li>
+                        <li class="group cursor-default">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-2xl font-bold group-hover:text-mv3-blue transition-colors flex items-center gap-3">
+                                    <i class="ph-duotone ph-thermometer-hot text-slate-500 group-hover:text-mv3-blue transition-colors"></i> Estufas
+                                </span>
+                                <span class="text-slate-500 text-sm">Secagem e Esterilização</span>
+                            </div>
+                            <div class="w-full bg-slate-700 h-[2px] rounded-full overflow-hidden">
+                                <div class="bg-mv3-blue h-full w-[85%]"></div>
+                            </div>
+                        </li>
+                        <li class="group cursor-default">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-2xl font-bold group-hover:text-mv3-blue transition-colors flex items-center gap-3">
+                                    <i class="ph-duotone ph-drop text-slate-500 group-hover:text-mv3-blue transition-colors"></i> Lavadoras Ultrassônicas
+                                </span>
+                                <span class="text-slate-500 text-sm">CME</span>
+                            </div>
+                            <div class="w-full bg-slate-700 h-[2px] rounded-full overflow-hidden">
+                                <div class="bg-mv3-blue h-full w-[95%]"></div>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="mt-10 p-6 bg-slate-900 rounded-xl border border-slate-700 flex items-start gap-4">
+                        <i class="ph-fill ph-info text-2xl text-slate-400"></i>
+                        <p class="text-sm text-slate-400 leading-relaxed">Todos os procedimentos técnicos geram laudos certificados e selos de conformidade assinados por responsáveis técnicos competentes, válidos para vistorias da ANVISA e Órgãos Reguladores.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / About Section -->
+    <section id="credibilidade" class="py-24 bg-white relative">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                <div class="lg:col-span-4 reveal-up">
+                    <h2 class="text-3xl lg:text-4xl font-bold tracking-tight text-mv3-navy mb-4">Mais de uma década estruturando a saúde.</h2>
+                    <p class="text-slate-600 font-medium mb-8">Nossa missão é fornecer tranquilidade logística e operacional para que as equipes médicas foquem no que importa: a vida do paciente.</p>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-4xl font-black text-mv3-blue mb-1">100%</p>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Rastreabilidade nos laudos emitidos</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-black text-mv3-blue mb-1">+16</p>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Anos de atuação no estado do RJ e Brasil</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 lg:pl-12 reveal-up stagger-1">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-slate-400 mb-8 text-center lg:text-left">Instituições que confiam na precisão MV3</p>
+
+                    <!-- Simulating a logo grid with text placeholders for generic layout -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                        <!-- Logos replaced with stylized typography/shapes to avoid standard slop -->
+                        <div class="h-16 flex items-center justify-center font-black text-xl text-slate-300 border-b-2 border-slate-200 hover:text-mv3-navy hover:border-mv3-blue transition-colors">CLINICA CORP</div>
+                        <div class="h-16 flex items-center justify-center font-black text-xl text-slate-300 border-b-2 border-slate-200 hover:text-mv3-navy hover:border-mv3-blue transition-colors">HOSPITAL MED</div>
+                        <div class="h-16 flex items-center justify-center font-black text-xl text-slate-300 border-b-2 border-slate-200 hover:text-mv3-navy hover:border-mv3-blue transition-colors">LAB VITA</div>
+                        <div class="h-16 flex items-center justify-center font-black text-xl text-slate-300 border-b-2 border-slate-200 hover:text-mv3-navy hover:border-mv3-blue transition-colors">ODONTO PRO</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Multi-channel Contact Grid (Meso & Macro Architecture) -->
+    <footer class="bg-mv3-navy text-white relative pt-24 pb-12 border-t-[8px] border-mv3-blue">
+        <div class="max-w-[1400px] mx-auto px-6 relative z-10">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-20">
+
+                <!-- Heavy CTA Left -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight leading-tight">Pronto para elevar o padrão da sua operação?</h2>
+                        <p class="text-slate-400 text-lg mb-10">Seja para abastecimento de insumos ou engenharia clínica, nossa equipe técnica está a postos.</p>
+                    </div>
+
+                    <a href="https://wa.me/5511999999999" class="bg-mv3-whatsapp hover:bg-mv3-whover text-white p-6 rounded-2xl font-bold flex items-center justify-between transition-all hover:scale-[1.02] shadow-xl shadow-mv3-whatsapp/20 w-full md:w-max group">
+                        <div class="flex items-center gap-4">
+                            <i class="ph-fill ph-whatsapp-logo text-4xl"></i>
+                            <div class="text-left">
+                                <span class="block text-sm font-normal opacity-90">Atendimento Técnico Ágil</span>
+                                <span class="block text-xl">Falar com Consultor</span>
+                            </div>
+                        </div>
+                        <i class="ph-bold ph-arrow-right text-xl ml-8 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Contact Data Grid Right -->
+                <div class="lg:col-span-7 bg-white/5 rounded-3xl p-8 md:p-12 border border-white/10 backdrop-blur-md">
+                    <div class="grid sm:grid-cols-2 gap-10">
+
+                        <!-- Block -->
+                        <div>
+                            <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-mv3-blue mb-4">
+                                <i class="ph-fill ph-phone-call text-xl"></i>
+                            </div>
+                            <h4 class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-2">Telefones</h4>
+                            <p class="font-medium text-lg hover:text-mv3-blue transition-colors cursor-pointer">(21) 3639-0000</p>
+                            <p class="font-medium text-lg hover:text-mv3-blue transition-colors cursor-pointer">(21) 99999-9999</p>
+                        </div>
+
+                        <!-- Block -->
+                        <div>
+                            <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-mv3-blue mb-4">
+                                <i class="ph-fill ph-envelope-simple text-xl"></i>
+                            </div>
+                            <h4 class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-2">E-mail Comercial</h4>
+                            <p class="font-medium text-lg hover:text-mv3-blue transition-colors cursor-pointer">contato@grupomv3.com.br</p>
+                        </div>
+
+                        <!-- Block -->
+                        <div class="sm:col-span-2 pt-8 border-t border-white/10">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-mv3-blue shrink-0">
+                                    <i class="ph-fill ph-map-pin text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-2">Sede Administrativa & Logística</h4>
+                                    <p class="font-medium text-lg leading-snug max-w-md">Rua Exemplo Industrial, 1200 - Loteamento. <br>Itaboraí - RJ, CEP: 24800-000</p>
+                                    <p class="text-sm text-slate-500 mt-2 flex items-center gap-2">
+                                        <i class="ph-fill ph-clock"></i> Seg a Sex, 08h às 18h
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-white font-bold text-xl tracking-tight">MV3</span>
+                    <span class="text-slate-500 text-sm">© 2023 Todos os direitos reservados.</span>
+                </div>
+                <div class="flex gap-6 text-sm font-medium text-slate-400">
+                    <a href="#" class="hover:text-white transition-colors">Política de Privacidade</a>
+                    <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // --- Navbar Scroll Logic ---
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+
+        // --- Intersection Observer for Scroll Reveals ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Only run counters if the element is visible
+                    if (entry.target.querySelector('.counter') || entry.target.classList.contains('counter')) {
+                        runCounters(entry.target);
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // --- Counter Animation Logic ---
+        function runCounters(parentEl) {
+            const counters = parentEl.querySelectorAll('.counter') || [parentEl];
+
+            counters.forEach(counter => {
+                // Check if already animated to prevent re-running
+                if(counter.getAttribute('data-animated') === 'true') return;
+
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000; // ms
+                const increment = target / (duration / 16); // 60fps
+
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        // Add '+' for aesthetic on the years of experience counter
+                        counter.innerText = target;
+                        counter.setAttribute('data-animated', 'true');
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+    </script>
+</body>
+</html>

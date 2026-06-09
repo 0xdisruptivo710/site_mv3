@@ -1,0 +1,19 @@
+{
+  "id": "2026-06-08T01-09-10-049Z-home-institucional-grupo-mv3-redesig",
+  "createdAt": "2026-06-08T01:09:10.059Z",
+  "prompt": "Home institucional Grupo MV3 - redesign B2B medico-hospitalar, navy evoluido + azul clinico + WhatsApp CTA, 3 frentes, normas ABNT/RBC",
+  "mode": null,
+  "url": null,
+  "viewport": "desktop",
+  "repoRoot": "C:\\Users\\Usuario\\Desktop\\Projetos\\mv3",
+  "cwd": "C:\\Users\\Usuario\\Desktop\\Projetos\\mv3",
+  "requestPath": "C:\\Users\\Usuario\\Desktop\\Projetos\\mv3\\.aidesigner\\runs\\2026-06-08T01-09-10-049Z-home-institucional-grupo-mv3-redesig\\request.json",
+  "repoContextPath": "C:\\Users\\Usuario\\Desktop\\Projetos\\mv3\\.aidesigner\\runs\\2026-06-08T01-09-10-049Z-home-institucional-grupo-mv3-redesig\\repo-context.json",
+  "designHtmlPath": "C:\\Users\\Usuario\\Desktop\\Projetos\\mv3\\.aidesigner\\runs\\2026-06-08T01-09-10-049Z-home-institucional-grupo-mv3-redesig\\design.html",
+  "previewPath": null,
+  "previewError": "Preview rendering requires puppeteer. Install it in the repo or alongside @aidesigner/agent-skills.",
+  "parentRunId": null,
+  "usage": null,
+  "transport": "mcp",
+  "remoteRunId": "537cdcc2-cdeb-49b4-9a88-d1005ac36107"
+}
